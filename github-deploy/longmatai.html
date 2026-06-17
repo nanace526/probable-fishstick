@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>龙马潭区 - 醉美泸州</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="district-page">
+  <div class="edit-banner">正在编辑模式，点击图片或文字即可修改</div>
+
+  <nav class="navbar navbar-dark">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo editable-text">醉美泸州</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="festival.html">音乐节</a></li>
+        <li><a href="culture.html">文化专区</a></li>
+        <li><a href="booking.html">预约体验</a></li>
+        <li><a href="#" id="editToggle">管理模式</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="district-hero">
+    <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1200&h=600&fit=crop" alt="龙马潭区">
+    <h1 class="editable-text">龙马潭区</h1>
+  </div>
+
+  <div class="container">
+    <div class="district-intro-card">
+      <p class="editable-text">
+        龙马潭区因龙马潭公园而得名，是泸州重要的商贸物流中心和港口经济区。
+        这里山水相依，人文底蕴深厚，是体验泸州现代活力与传统韵味的绝佳之地。
+      </p>
+    </div>
+  </div>
+
+  <div class="district-tabs">
+    <button class="district-tab active" data-tab="nature">自然风光</button>
+  </div>
+
+  <div class="district-card-grid district-panel" data-panel="nature">
+    <a href="detail.html?type=spot&id=longmatai-jiushi&title=九狮山" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop" alt="九狮山">
+      <div class="overlay">
+        <h3 class="editable-text">九狮山</h3>
+        <p class="editable-text">九狮迎宾，风景秀丽，登高望远好去处</p>
+      </div>
+    </a>
+  </div>
+
+  
+
+  <footer class="footer footer-dark editable-text">
+    <div class="container">
+      <p>醉美泸州文旅门户网站 &copy; 2024 | 泸州市文化广播电视和旅游局</p>
+    </div>
+  </footer>
+
+
+
+  <div class="edit-actions">
+    <button class="btn btn-primary" id="saveEdit">保存所有更改</button>
+    <button class="btn btn-secondary" id="exitEdit">退出编辑</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

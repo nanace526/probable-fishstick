@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>详情 - 醉美泸州</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .detail-page-hero {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+  }
+  .detail-page-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .detail-page-hero .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.5), transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+  }
+  .detail-page-hero .overlay h1 {
+    color: white;
+    font-size: 42px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    letter-spacing: 4px;
+  }
+  .detail-page-hero .overlay p {
+    color: rgba(255,255,255,0.9);
+    font-size: 18px;
+    margin-top: 8px;
+  }
+  .detail-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px;
+  }
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .detail-layout .detail-image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .detail-layout .detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    min-height: 360px;
+  }
+  .detail-layout .detail-info h2 {
+    font-size: 28px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .detail-layout .detail-info .subtitle {
+    color: var(--accent);
+    font-size: 15px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .detail-layout .detail-info .desc {
+    color: var(--text-body);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .detail-tags .tag {
+    background: var(--bg-light);
+    color: var(--accent);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    border: 1px solid rgba(139,58,58,0.15);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .detail-tags .tag:hover {
+    background: var(--accent);
+    color: white;
+  }
+  .detail-gallery-section {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(139,58,58,0.1);
+  }
+  .gallery-title {
+    font-size: 24px;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .detail-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .gallery-item {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: zoom-in;
+    aspect-ratio: 16/10;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.05);
+  }
+  .gallery-item .del-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 5;
+  }
+  .edit-mode .gallery-item .del-btn {
+    display: flex;
+  }
+  .gallery-edit-actions {
+    margin-top: 20px;
+    text-align: center;
+  }
+  /* lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    cursor: zoom-out;
+  }
+  .lightbox.active {
+    display: flex;
+  }
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .lightbox .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+  }
+  @media (max-width: 768px) {
+    .detail-layout { grid-template-columns: 1fr; }
+    .detail-page-hero { height: 280px; }
+    .detail-page-hero .overlay h1 { font-size: 28px; }
+    .detail-gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+  <div class="edit-banner">正在编辑模式，点击图片或文字即可修改</div>
+
+  <nav class="navbar navbar-dark">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo editable-text">醉美泸州</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="festival.html">音乐节</a></li>
+        <li><a href="culture.html">文化专区</a></li>
+        <li><a href="booking.html">预约体验</a></li>
+        <li><a href="#" id="editToggle">管理模式</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="detail-page-hero" id="detailHero">
+    <img id="heroImage" src="" alt="" data-area="hero">
+    <div class="overlay">
+      <div>
+        <h1 id="heroTitle" class="editable-text"></h1>
+        <p id="heroSubtitle" class="editable-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <main class="detail-body">
+    <div class="detail-layout">
+      <div class="detail-image">
+        <img id="mainImage" src="" alt="" class="editable-img" data-area="main">
+      </div>
+      <div class="detail-info">
+        <h2 id="infoTitle" class="editable-text"></h2>
+        <div class="subtitle editable-text" id="infoSubtitle"></div>
+        <div class="desc editable-text" id="infoDesc"></div>
+        <div class="detail-tags" id="infoTags"></div>
+      </div>
+    </div>
+
+    <div class="detail-gallery-section">
+      <h3 class="gallery-title editable-text">精彩图集</h3>
+      <div class="detail-gallery" id="detailGallery"></div>
+      <div class="gallery-edit-actions" id="galleryEditActions" style="display:none;">
+        <button class="btn btn-primary" id="addGalleryImage">+ 添加图片</button>
+      </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="detail-bottom-nav">
+      <button class="btn btn-secondary" onclick="history.back()" style="min-width:140px;">返回上一页</button>
+      <select id="nextExplore" class="btn btn-primary" style="appearance:none;padding:12px 40px 12px 24px;font-size:15px;border:none;cursor:pointer;min-width:220px;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22%3E%3Cpath fill=%22white%22 d=%22M6 8L1 3h10z%22/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 16px center;">
+        <option value="" style="color:#333;">选择探索下一个地点</option>
+        <option value="luxian.html">泸县</option>
+        <option value="longmatai.html">龙马潭区</option>
+        <option value="jiangyang.html">江阳区</option>
+        <option value="naxi.html">纳溪区</option>
+        <option value="hejiang.html">合江县</option>
+        <option value="xuyong.html">叙永县</option>
+        <option value="gulin.html">古蔺县</option>
+      </select>
+    </div>
+
+    <!-- 路线规划 -->
+    <div class="route-planner">
+      <h3>查找路线</h3>
+      <div class="route-form">
+        <div class="route-field">
+          <label>出发地</label>
+          <select id="routeFrom">
+            <option value="">请选择出发地</option>
+            <option value="泸州市中心">泸州市中心（江阳区）</option>
+            <option value="泸州高铁站">泸州高铁站</option>
+            <option value="泸州云龙机场">泸州云龙机场</option>
+            <option value="custom">自定义输入</option>
+          </select>
+        </div>
+        <div class="route-field">
+          <label>目的地</label>
+          <input type="text" id="routeTo" readonly>
+        </div>
+        <div class="route-field full-width" id="customFromWrap" style="display:none;">
+          <label>自定义出发地</label>
+          <input type="text" id="customFrom" placeholder="请输入您的出发地点">
+        </div>
+        <div class="route-field">
+          <label>交通方式</label>
+          <select id="routeMode">
+            <option value="driving">驾车</option>
+            <option value="bus">公交</option>
+            <option value="walking">步行</option>
+          </select>
+        </div>
+        <div class="route-field full-width" style="text-align:center;margin-top:8px;">
+          <button class="btn btn-primary" id="routeSearchBtn" style="width:auto;padding:12px 48px;font-size:16px;">查询路线</button>
+        </div>
+      </div>
+      <div class="route-result" id="routeResult">
+        <h4 id="routeResultTitle"></h4>
+        <p id="routeResultDesc"></p>
+        <div class="route-meta" id="routeResultMeta"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer footer-dark editable-text">
+    <div class="container">
+      <p>醉美泸州文旅门户网站 &copy; 2024 | 泸州市文化广播电视和旅游局</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <img src="" alt="" id="lightboxImg">
+  </div>
+
+  <div class="edit-actions">
+    <button class="btn btn-primary" id="saveEdit">保存所有更改</button>
+    <button class="btn btn-secondary" id="exitEdit">退出编辑</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    (async function() {
+      const params = new URLSearchParams(location.search);
+      const type = params.get('type') || 'culture';
+      const id = params.get('id') || 'brewing';
+      document.body.dataset.id = id;
+
+      const data = {
+        culture: {
+          brewing: {
+            heroImage: 'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=1200&h=600&fit=crop',
+            heroTitle: '酿酒文化',
+            heroSubtitle: '千年传承，浓香鼻祖',
+            mainImage: 'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=800&h=600&fit=crop',
+            infoTitle: '泸州老窖酒传统酿制技艺',
+            infoSubtitle: '国家级非物质文化遗产',
+            infoDesc: '拥有400多年历史的1573国宝窖池群，是中国现存最早的老窖池群之一。始建于1573年（明万历元年）的窖池，至今仍在持续使用，是中国白酒行业的活化石。<br><br>采用"固态发酵、混蒸混烧"等核心工艺，历时12道工序，酿造出的酒液"窖香浓郁、绵甜甘冽、尾净香长"，是中国浓香型白酒的典范。',
+            tags: ['1573国宝窖池', '传统历史', '白酒之乡', '非遗传承'],
+            gallery: [
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1516962215378-7fa2e137ae91?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop'
+            ]
+          },
+          umbrella: {
+            heroImage: 'https://images.unsplash.com/photo-1516962215378-7fa2e137ae91?w=1200&h=600&fit=crop',
+            heroTitle: '传统技艺',
+            heroSubtitle: '分水油纸伞，撑起一方天地',
+            mainImage: 'https://images.unsplash.com/photo-1516962215378-7fa2e137ae91?w=800&h=600&fit=crop',
+            infoTitle: '分水油纸伞',
+            infoSubtitle: '国家级非物质文化遗产',
+            infoDesc: '分水油纸伞起源于明末清初，距今已有400多年历史。它采用楠竹做伞骨、皮纸做伞面、桐油防水，经过八十余道工序纯手工制作而成。<br><br>伞面可绘制花鸟、山水、人物等传统图案，既可遮阳挡雨，又是一件精美的工艺品，被誉为"中国民间伞艺的活化石"。',
+            tags: ['传统技艺', '手工制作', '非遗传承', '工艺美术'],
+            gallery: [
+              'https://images.unsplash.com/photo-1516962215378-7fa2e137ae91?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop'
+            ]
+          },
+          lantern: {
+            heroImage: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&h=600&fit=crop',
+            heroTitle: '民俗文化',
+            heroSubtitle: '古蔺花灯，照亮川南夜空',
+            mainImage: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=600&fit=crop',
+            infoTitle: '古蔺花灯',
+            infoSubtitle: '国家级非物质文化遗产',
+            infoDesc: '古蔺花灯是流传于川南地区的一种传统民间舞蹈，已有300多年历史。表演时舞者手持花灯，载歌载舞，内容多取材于民间传说、历史故事和日常生活。<br><br>其表演形式灵活多样，有"耍逗耍笑、耍拽耍闹"的独特风格，是川南民俗文化的瑰宝。',
+            tags: ['民俗文化', '传统舞蹈', '非遗传承', '川南风情'],
+            gallery: [
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1516962215378-7fa2e137ae91?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop'
+            ]
+          },
+          soy: {
+            heroImage: 'https://images.unsplash.com/photo-1517705008128-361805f079e?w=1200&h=600&fit=crop',
+            heroTitle: '酿造文化',
+            heroSubtitle: '日晒夜露三年，成就一滴酱香',
+            mainImage: 'https://images.unsplash.com/photo-1517705008128-361805f079e?w=800&h=600&fit=crop',
+            infoTitle: '先市酱油',
+            infoSubtitle: '国家级非物质文化遗产',
+            infoDesc: '先市酱油产自合江县先市镇，采用黄豆、小麦为原料，经浸泡、蒸煮、制曲、发酵、晒制等传统工艺酿造而成。<br><br>其酿造过程需要"日晒夜露"三年以上，酱香浓郁、色泽红亮、味道鲜美，是川菜烹饪的佳品。',
+            tags: ['传统酿造', '日晒夜露', '非遗传承', '川菜佳品'],
+            gallery: [
+              'https://images.unsplash.com/photo-1517705008128-361805f079e?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop'
+            ]
+          },
+          dragon: {
+            heroImage: 'https://images.unsplash.com/photo-1532565711868-a48056046a59?w=1200&h=600&fit=crop',
+            heroTitle: '非遗瑰宝',
+            heroSubtitle: '东方活龙，舞动千年',
+            mainImage: 'https://images.unsplash.com/photo-1532565711868-a48056046a59?w=800&h=600&fit=crop',
+            infoTitle: '雨坛彩龙',
+            infoSubtitle: '国家级非物质文化遗产',
+            infoDesc: '雨坛彩龙是四川省泸县的传统舞蹈，被誉为"东方活龙"。作为巴蜀民间龙舞的代表，它承载着古人祈福纳祥、祈愿风调雨顺的美好愿景，镌刻着一方水土的文化记忆。<br><br>雨坛彩龙以其独有的东方美学，延续民间人文命脉，在时代流转中，让古老龙舞文化生生不息，诉说着烟火里的千年传承。',
+            tags: ['舞龙艺术', '传统表演', '非遗瑰宝', '东方活龙'],
+            gallery: [
+              'https://images.unsplash.com/photo-1532565711868-a48056046a59?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1516962215378-7fa2e137ae91?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop'
+            ]
+          },
+          lushun: {
+            heroImage: 'https://images.unsplash.com/photo-1590133329466-b00239210c09?w=1200&h=600&fit=crop',
+            heroTitle: '红色记忆',
+            heroSubtitle: '武装起义，点燃星火',
+            mainImage: 'https://images.unsplash.com/photo-1590133329466-b00239210c09?w=800&h=600&fit=crop',
+            infoTitle: '泸顺起义',
+            infoSubtitle: '中国共产党武装起义先声',
+            infoDesc: '1926年12月，刘伯承、朱德等老一辈革命家在泸州、顺庆（今南充）发动武装起义，打响了中国共产党武装反抗反动军阀的第一枪。这次起义是中国共产党独立领导武装斗争的一次重要尝试，被誉为"中国共产党武装起义先声"。<br><br>泸顺起义陈列馆详细记录了这段光辉历史，是开展爱国主义教育的重要基地，让后人铭记革命先辈的英勇事迹。',
+            tags: ['革命历史', '爱国主义', '红色教育', '武装起义'],
+            gallery: [
+              'https://images.unsplash.com/photo-1590133329466-b00239210c09?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1505567745926-ba9f129519d5?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop'
+            ]
+          },
+          taiping: {
+            heroImage: 'https://images.unsplash.com/photo-1505567745926-ba9f129519d5?w=1200&h=600&fit=crop',
+            heroTitle: '红色古镇',
+            heroSubtitle: '四渡赤水，英雄足迹',
+            mainImage: 'https://images.unsplash.com/photo-1505567745926-ba9f129519d5?w=800&h=600&fit=crop',
+            infoTitle: '四渡赤水·太平古镇',
+            infoSubtitle: '红军长征重要渡口',
+            infoDesc: '1935年，中央红军长征进入四川，在古蔺县太平古镇留下了光辉足迹。太平古镇是中央红军长征入川第一镇，也是红军四渡赤水的重要渡口之一。<br><br>古镇保存完好的明清建筑和红军遗址，见证了那段波澜壮阔的革命岁月。漫步在青石板街道上，仿佛能听到历史的回响，感受到革命先辈的英勇精神。',
+            tags: ['长征精神', '革命遗址', '古镇风情', '红色旅游'],
+            gallery: [
+              'https://images.unsplash.com/photo-1505567745926-ba9f129519d5?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop'
+            ]
+          },
+          history: {
+            heroImage: 'https://images.unsplash.com/photo-1523592121529-f6dde35f079e?w=1200&h=600&fit=crop',
+            heroTitle: '历史名城',
+            heroSubtitle: '千年酒城，源远流长',
+            mainImage: 'https://images.unsplash.com/photo-1523592121529-f6dde35f079e?w=800&h=600&fit=crop',
+            infoTitle: '千年酒城，源远流长',
+            infoSubtitle: '2000多年建置史',
+            infoDesc: '泸州古称"江阳"，拥有2000多年的建置史。汉武帝建元六年（公元前135年）设江阳县，是四川最早设立的县级行政单位之一。唐宋时期，泸州位列全国33大都会之一，商贾云集，繁华鼎盛。<br><br>泸州是四川火锅的发源地——相传长江边的小米滩，船工们以瓦罐煮食，佐以辣椒花椒驱寒，这便是火锅的雏形。此外，泸州还是中国浓香型白酒的发源地，1573国宝窖池群至今仍在使用，堪称世界酿酒史上的奇迹。',
+            tags: ['古城历史', '白酒起源', '火锅之源', '千年传承'],
+            gallery: [
+              'https://images.unsplash.com/photo-1523592121529-f6dde35f079e?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1516962215378-7fa2e137ae91?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop'
+            ]
+          }
+        },
+        spot: {
+          huangjing: {
+            heroImage: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop',
+            heroTitle: '黄荆老林',
+            heroSubtitle: '北纬28度的绿色奇迹',
+            mainImage: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
+            infoTitle: '黄荆老林',
+            infoSubtitle: '省级自然保护区',
+            infoDesc: '黄荆老林位于古蔺县北部，是北纬28度唯一的原始森林。这里保存着地球上同纬度最完整的亚热带常绿阔叶林生态系统，森林覆盖率高达98%。<br><br>景区内瀑布群落密布，溪流纵横，空气清新，负氧离子含量极高，是名副其实的"天然氧吧"和避暑胜地。',
+            tags: ['原始森林', '瀑布群落', '天然氧吧', '避暑胜地'],
+            gallery: [
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop'
+            ]
+          },
+          taiping: {
+            heroImage: 'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=1200&h=600&fit=crop',
+            heroTitle: '太平古镇',
+            heroSubtitle: '四渡赤水的红色记忆',
+            mainImage: 'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=800&h=600&fit=crop',
+            infoTitle: '太平古镇',
+            infoSubtitle: '中国历史文化名镇',
+            infoDesc: '太平古镇位于古蔺县东部，是红军四渡赤水的重要渡口。古镇依山傍水，保存着大量明清时期的古建筑和红军遗址。<br><br>漫步在青石板街道上，两旁是木质结构的吊脚楼，古码头、古盐道、红军纪念馆等景点串联起一段段动人的历史故事。',
+            tags: ['红色旅游', '明清古建', '历史文化', '吊脚楼'],
+            gallery: [
+              'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1516962215378-7fa2e137ae91?w=600&h=400&fit=crop'
+            ]
+          },
+          sidu: {
+            heroImage: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&h=600&fit=crop',
+            heroTitle: '红色记忆',
+            heroSubtitle: '四渡赤水，英雄史诗',
+            mainImage: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&h=600&fit=crop',
+            infoTitle: '红军四渡赤水太平渡陈列馆',
+            infoSubtitle: '国家级爱国主义教育基地',
+            infoDesc: '红军四渡赤水太平渡陈列馆位于古蔺县太平古镇，是全国爱国主义教育示范基地。陈列馆通过大量珍贵历史文物、照片和文献资料，生动再现了1935年中央红军在古蔺境内四渡赤水的光辉历史。<br><br>馆内展示了红军当年使用过的武器、生活用品、宣传标语等实物，以及详细的历史图片和文字介绍，让游客深刻感受到革命先辈们的英勇无畏和革命精神。',
+            tags: ['长征精神', '革命教育', '红色旅游', '爱国主义'],
+            gallery: [
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1505567745926-ba9f129519d5?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop'
+            ]
+          },
+          fangshan: {
+            heroImage: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&h=600&fit=crop',
+            heroTitle: '方山景区',
+            heroSubtitle: '蜀中名山，佛教圣地',
+            mainImage: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&h=600&fit=crop',
+            infoTitle: '方山景区',
+            infoSubtitle: '国家AAAA级旅游景区',
+            infoDesc: '方山位于江阳区境内，海拔649米，因山顶方正而得名。山上有云峰寺、老云峰、中云峰、新云峰等寺庙群，是川南佛教圣地。<br><br>景区内古木参天，云雾缭绕，四季景色各异，春看杜鹃、夏避酷暑、秋赏红叶、冬观云海，素有"小峨眉"之称。',
+            tags: ['佛教圣地', '云海奇观', '四季皆宜', '蜀中名山'],
+            gallery: [
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop'
+            ]
+          },
+          longna: {
+            heroImage: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&h=600&fit=crop',
+            heroTitle: '龙脑桥',
+            heroSubtitle: '明代石雕艺术的瑰宝',
+            mainImage: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&h=600&fit=crop',
+            infoTitle: '龙脑桥',
+            infoSubtitle: '全国重点文物保护单位',
+            infoDesc: '龙脑桥位于泸县，始建于明洪武年间，距今已有600多年历史。桥长54米，宽1.9米，由12座桥墩和13孔组成。<br><br>桥墩上雕刻着龙、狮、象等瑞兽，造型生动，工艺精湛，是中国古代桥梁石雕艺术的杰作，被誉为"中国龙的故乡"。',
+            tags: ['明代古建', '石雕艺术', '龙文化', '古桥'],
+            gallery: [
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1516962215378-7fa2e137ae91?w=600&h=400&fit=crop'
+            ]
+          },
+          honglonghu: {
+            heroImage: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&h=600&fit=crop',
+            heroTitle: '红龙湖',
+            heroSubtitle: '高山湖泊，碧波荡漾',
+            mainImage: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&h=600&fit=crop',
+            infoTitle: '红龙湖',
+            infoSubtitle: '省级森林公园',
+            infoDesc: '红龙湖位于古蔺县北部，海拔约1500米，是川南地区罕见的高山湖泊。湖面面积约2平方公里，湖水清澈见底，四周群山环抱，森林茂密。<br><br>春夏之际，湖畔杜鹃盛开；秋冬之时，层林尽染。这里是徒步、露营、摄影的绝佳之地。',
+            tags: ['高山湖泊', '森林公园', '徒步露营', '四季美景'],
+            gallery: [
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop'
+            ]
+          },
+          langjiu: {
+            heroImage: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&h=600&fit=crop',
+            heroTitle: '郎酒庄园',
+            heroSubtitle: '赤水河畔的酿酒圣地',
+            mainImage: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&h=600&fit=crop',
+            infoTitle: '郎酒庄园',
+            infoSubtitle: '国家AAAA级旅游景区',
+            infoDesc: '郎酒庄园位于古蔺县二郎镇，坐落在风景秀丽的赤水河畔。这里是中国酱香型白酒的核心产区，拥有世界上最大的天然储酒洞群——天宝洞、地宝洞、仁和洞。<br><br>游客可以参观酿酒车间、品尝原浆美酒、了解酱香型白酒的酿造工艺，感受中国白酒文化的博大精深。',
+            tags: ['酱香白酒', '天宝洞', '酿酒工艺', '品酒体验'],
+            gallery: [
+              'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop'
+            ]
+          },
+          malaji: {
+            heroImage: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1200&h=600&fit=crop',
+            heroTitle: '古蔺麻辣鸡',
+            heroSubtitle: '麻辣鲜香，古蔺第一名菜',
+            mainImage: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&h=600&fit=crop',
+            infoTitle: '古蔺麻辣鸡',
+            infoSubtitle: '四川省级非物质文化遗产',
+            infoDesc: '古蔺麻辣鸡是古蔺县的传统名菜，已有上百年历史。选用当地散养土鸡，配以花椒、辣椒、八角、桂皮等数十种香料精心卤制而成。<br><br>成品色泽金黄、肉质紧实、麻辣鲜香、回味悠长，是古蔺人待客的首选佳肴，也是游客必尝的地道美食。',
+            tags: ['传统美食', '麻辣鲜香', '非遗美食', '土鸡佳肴'],
+            gallery: [
+              'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+              'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop'
+            ]
+          }
+        }
+      };
+
+      function generateDefaultData(id, title) {
+        return {
+          heroImage: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop',
+          heroTitle: title || id,
+          heroSubtitle: '探索泸州的独特魅力',
+          mainImage: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
+          infoTitle: title || id,
+          infoSubtitle: '详情介绍',
+          infoDesc: (title || id) + '的详细介绍。您可以在管理模式下编辑此页面的文字和图片，添加更多内容。',
+          tags: ['泸州', '文化旅游'],
+          gallery: [
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1516962215378-7fa2e137ae91?w=600&h=400&fit=crop'
+          ]
+        };
+      }
+
+      const titleParam = params.get('title');
+      const item = (data[type] && data[type][id]) ? data[type][id] : generateDefaultData(id, titleParam);
+
+      document.getElementById('heroImage').src = item.heroImage;
+      document.getElementById('heroImage').alt = item.heroTitle;
+      document.getElementById('heroTitle').textContent = item.heroTitle;
+      document.getElementById('heroSubtitle').textContent = item.heroSubtitle;
+      document.getElementById('mainImage').src = item.mainImage;
+      document.getElementById('mainImage').alt = item.infoTitle;
+      document.getElementById('infoTitle').textContent = item.infoTitle;
+      document.getElementById('infoSubtitle').textContent = item.infoSubtitle;
+      document.getElementById('infoDesc').innerHTML = item.infoDesc;
+
+      const tagsContainer = document.getElementById('infoTags');
+      tagsContainer.innerHTML = item.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
+      // 渲染画廊
+      const galleryContainer = document.getElementById('detailGallery');
+      const galleryKey = getPageStorageKey() + '::gallery';
+      let galleryImages = item.gallery || [];
+      // 尝试加载本地保存的画廊图片（IndexedDB）
+      try {
+        const savedGallery = await dbGet('gallery', galleryKey);
+        if (savedGallery) galleryImages = savedGallery;
+      } catch(e) {}
+
+      function renderGallery(images) {
+        galleryContainer.innerHTML = images.map((src, idx) => `
+          <div class="gallery-item" data-index="${idx}">
+            <img src="${src}" alt="" data-edited="true">
+            <span class="del-btn" data-index="${idx}">&times;</span>
+          </div>
+        `).join('');
+        // 绑定点击放大
+        galleryContainer.querySelectorAll('.gallery-item').forEach(item => {
+          item.addEventListener('click', (e) => {
+            if (e.target.classList.contains('del-btn')) return;
+            const img = item.querySelector('img');
+            openLightbox(img.src);
+          });
+        });
+        // 绑定删除
+        galleryContainer.querySelectorAll('.del-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = parseInt(btn.dataset.index);
+            images.splice(idx, 1);
+            renderGallery(images);
+          });
+        });
+      }
+      renderGallery(galleryImages);
+
+      // lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      function openLightbox(src) {
+        lightboxImg.src = src;
+        lightbox.classList.add('active');
+      }
+      lightbox.addEventListener('click', () => {
+        lightbox.classList.remove('active');
+      });
+      lightbox.querySelector('.close').addEventListener('click', (e) => {
+        e.stopPropagation();
+        lightbox.classList.remove('active');
+      });
+
+      // 管理模式显示添加按钮
+      const galleryEditActions = document.getElementById('galleryEditActions');
+      const addGalleryBtn = document.getElementById('addGalleryImage');
+      const observer = new MutationObserver(() => {
+        const isEdit = document.body.classList.contains('edit-mode');
+        galleryEditActions.style.display = isEdit ? 'block' : 'none';
+      });
+      observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+      if (addGalleryBtn) {
+        addGalleryBtn.addEventListener('click', () => {
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.accept = 'image/*';
+          input.multiple = true;
+          input.onchange = () => {
+            Array.from(input.files).forEach(file => {
+              const reader = new FileReader();
+              reader.onload = () => {
+                galleryImages.push(reader.result);
+                renderGallery(galleryImages);
+              };
+              reader.readAsDataURL(file);
+            });
+          };
+          input.click();
+        });
+      }
+
+      // 注册画廊保存到全局保存钩子
+      if (typeof registerExtraSave === 'function') {
+        registerExtraSave(async () => {
+          await dbSet('gallery', galleryKey, galleryImages);
+        });
+      }
+
+      // 底部导航：选择下一个地点
+      document.getElementById('nextExplore').addEventListener('change', (e) => {
+        if (e.target.value) location.href = e.target.value;
+      });
+
+      // 路线规划
+      const destinationBase = {
+        '黄荆老林': { region: '古蔺县', dist: 170, routeCar: '经G76厦蓉高速转S309省道，途经叙永县', routeBus: '先乘大巴至古蔺县城，再转乘乡村公交至黄荆老林景区', routeWalk: '沿G321国道及省道前行，途经多个乡镇' },
+        '太平古镇': { region: '古蔺县', dist: 160, routeCar: '经G76厦蓉高速至太平出口下', routeBus: '乘大巴至古蔺县城，再转乘公交至太平镇', routeWalk: '沿赤水河谷步道前行，风景优美但路程较长' },
+        '方山景区': { region: '江阳区', dist: 15, routeCar: '经方山大道直达景区', routeBus: '乘坐公交376路至方山景区站', routeWalk: '沿方山步道徒步上山' },
+        '龙脑桥': { region: '泸县', dist: 45, routeCar: '经G4215蓉遵高速至泸县出口', routeBus: '乘坐城际公交至泸县，再转乘公交', routeWalk: '沿国道前行，途经多个村落' },
+        '红龙湖': { region: '古蔺县', dist: 175, routeCar: '经G76厦蓉高速转县道', routeBus: '乘大巴至古蔺县城，再转乘乡村客运', routeWalk: '路线较长，建议分段徒步' },
+        '郎酒庄园': { region: '古蔺县', dist: 165, routeCar: '经G76厦蓉高速至二郎出口', routeBus: '乘大巴至古蔺县城，再转乘公交至二郎镇', routeWalk: '沿赤水河步道前行' },
+        '古蔺麻辣鸡': { region: '古蔺县', dist: 170, routeCar: '经G76厦蓉高速至古蔺县城', routeBus: '乘大巴直达古蔺县城', routeWalk: '沿省道徒步前行' },
+        '泸州老窖酒传统酿制技艺': { region: '江阳区', dist: 8, routeCar: '经酒城大道直达泸州老窖景区', routeBus: '乘坐公交至白招牌站步行可达', routeWalk: '沿沱江步道步行约30分钟' },
+        '分水油纸伞': { region: '江阳区', dist: 20, routeCar: '经酒城大道转分水镇方向', routeBus: '乘坐公交至分水镇', routeWalk: '沿乡道徒步前行' },
+        '古蔺花灯': { region: '古蔺县', dist: 170, routeCar: '经G76厦蓉高速至古蔺县城', routeBus: '乘大巴至古蔺县城', routeWalk: '沿省道前行' },
+        '先市酱油': { region: '合江县', dist: 60, routeCar: '经G93成渝环线高速至合江出口，再转县道', routeBus: '乘坐大巴至合江县城，再转乘公交至先市镇', routeWalk: '沿国道前行' },
+        '合江县': { region: '合江县', dist: 60, routeCar: '经G93成渝环线高速', routeBus: '乘坐大巴直达合江县城', routeWalk: '沿长江岸线步道前行' },
+        '泸县': { region: '泸县', dist: 45, routeCar: '经G4215蓉遵高速', routeBus: '乘坐城际公交直达泸县', routeWalk: '沿国道前行' },
+        '龙马潭区': { region: '龙马潭区', dist: 5, routeCar: '经蜀泸大道直达', routeBus: '乘坐公交多条线路可达', routeWalk: '步行约20分钟' },
+        '江阳区': { region: '江阳区', dist: 0, routeCar: '已在江阳区内', routeBus: '乘坐区内公交', routeWalk: '步行即可' },
+        '纳溪区': { region: '纳溪区', dist: 25, routeCar: '经蓝安大道直达', routeBus: '乘坐公交167路/29路', routeWalk: '沿纳溪河步道前行' },
+        '叙永县': { region: '叙永县', dist: 120, routeCar: '经G76厦蓉高速', routeBus: '乘坐大巴直达叙永县城', routeWalk: '沿省道前行' },
+        '古蔺县': { region: '古蔺县', dist: 170, routeCar: '经G76厦蓉高速', routeBus: '乘坐大巴直达古蔺县城', routeWalk: '沿国道前行' },
+      };
+
+      const fromOffset = {
+        '泸州市中心': 0,
+        '泸州高铁站': 5,
+        '泸州云龙机场': 30,
+        'custom': 0
+      };
+
+      // 设置目的地
+      const destInput = document.getElementById('routeTo');
+      destInput.value = item.infoTitle || item.heroTitle || '';
+
+      // 自定义出发地显示/隐藏
+      const routeFromSelect = document.getElementById('routeFrom');
+      const customFromWrap = document.getElementById('customFromWrap');
+      routeFromSelect.addEventListener('change', () => {
+        customFromWrap.style.display = routeFromSelect.value === 'custom' ? 'flex' : 'none';
+      });
+
+      function formatTime(minutes) {
+        if (minutes < 60) return Math.round(minutes) + '分钟';
+        const h = Math.floor(minutes / 60);
+        const m = Math.round(minutes % 60);
+        return m > 0 ? `${h}小时${m}分钟` : `${h}小时`;
+      }
+
+      document.getElementById('routeSearchBtn').addEventListener('click', () => {
+        const fromKey = routeFromSelect.value;
+        const customFrom = document.getElementById('customFrom').value.trim();
+        const fromLabel = fromKey === 'custom' ? (customFrom || '您的位置') : (fromKey || '您的位置');
+        const destination = destInput.value;
+        const mode = document.getElementById('routeMode').value;
+
+        if (!destination) {
+          alert('未获取到目的地信息');
+          return;
+        }
+
+        const mapType = mode === 'driving' ? 'car' : (mode === 'bus' ? 'bus' : 'walk');
+        const url = 'https://ditu.amap.com/dir?from%5Bname%5D=' + encodeURIComponent(fromLabel) + '&to%5Bname%5D=' + encodeURIComponent(destination) + '&type=' + mapType;
+        window.open(url, '_blank');
+      });
+    })();
+  </script>
+</body>
+</html>

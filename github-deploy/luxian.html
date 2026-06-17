@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泸县 - 醉美泸州</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="district-page">
+  <div class="edit-banner">正在编辑模式，点击图片或文字即可修改</div>
+
+  <nav class="navbar navbar-dark">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo editable-text">醉美泸州</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="festival.html">音乐节</a></li>
+        <li><a href="culture.html">文化专区</a></li>
+        <li><a href="booking.html">预约体验</a></li>
+        <li><a href="#" id="editToggle">管理模式</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="district-hero">
+    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&h=600&fit=crop" alt="泸县">
+    <h1 class="editable-text">泸县</h1>
+  </div>
+
+  <div class="container">
+    <div class="district-intro-card">
+      <p class="editable-text">
+        泸县古称"泸川"，是全国文物大县，拥有"中国龙文化之乡"的美誉。
+        这里有全国重点文物保护单位龙脑桥、玉蟾山摩崖造像等众多历史遗迹，文化底蕴深厚。
+      </p>
+    </div>
+  </div>
+
+  <div class="district-tabs">
+    <button class="district-tab active" data-tab="nature">自然风光</button>
+    <button class="district-tab" data-tab="culture">人文历史</button>
+    <button class="district-tab" data-tab="food">特色美食</button>
+  </div>
+
+  <div class="district-card-grid district-panel" data-panel="nature">
+    <a href="detail.html?type=spot&id=luxian-yuchan&title=玉蟾山" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop" alt="玉蟾山">
+      <div class="overlay">
+        <h3 class="editable-text">玉蟾山</h3>
+        <p class="editable-text">国家AAA级景区，以山形像蟾蜍而得名，山上有明代摩崖造像群，是川南佛教名山。</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=luxian-longqiao&title=龙桥文化生态园" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop" alt="龙桥文化生态园">
+      <div class="overlay">
+        <h3 class="editable-text">龙桥文化生态园</h3>
+        <p class="editable-text">集龙桥文化、生态观光、休闲娱乐于一体的景区，展示泸县独特的龙文化。</p>
+      </div>
+    </a>
+    </div>
+
+  <div class="district-card-grid district-panel" data-panel="culture" style="display:none;">
+    <a href="detail.html?type=spot&id=longna&title=龙脑桥" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop" alt="龙脑桥">
+      <div class="overlay">
+        <h3 class="editable-text">龙脑桥</h3>
+        <p class="editable-text">全国重点文物保护单位，中国最美古代石桥之一，雕刻精美绝伦。</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=luxian-songdai&title=宋代石刻博物馆" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&h=400&fit=crop" alt="宋代石刻博物馆">
+      <div class="overlay">
+        <h3 class="editable-text">宋代石刻博物馆</h3>
+        <p class="editable-text">收藏大量宋代石刻艺术珍品，感受千年前的匠心工艺。</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=luxian-qushi&title=屈氏庄园" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=400&fit=crop" alt="屈氏庄园">
+      <div class="overlay">
+        <h3 class="editable-text">屈氏庄园</h3>
+        <p class="editable-text">川南民居建筑典范，格局宏大，雕梁画栋。</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="district-card-grid district-panel" data-panel="food" style="display:none;">
+    <div class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&h=400&fit=crop" alt="泸县豆瓣">
+      <div class="overlay">
+        <h3 class="editable-text">泸县豆瓣</h3>
+        <p class="editable-text">色泽红亮，酱香浓郁，川菜灵魂调料。</p>
+      </div>
+    </div>
+    <div class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&h=400&fit=crop" alt="泸县龙眼">
+      <div class="overlay">
+        <h3 class="editable-text">泸县龙眼</h3>
+        <p class="editable-text">果肉晶莹，甜蜜多汁，泸州特产名果。</p>
+      </div>
+    </div>
+    <div class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&h=400&fit=crop" alt="太伏火腿">
+      <div class="overlay">
+        <h3 class="editable-text">太伏火腿</h3>
+        <p class="editable-text">色泽红润，香味浓郁，百年传承的腌制技艺。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer footer-dark editable-text">
+    <div class="container">
+      <p>醉美泸州文旅门户网站 &copy; 2024 | 泸州市文化广播电视和旅游局</p>
+    </div>
+  </footer>
+
+
+
+  <div class="edit-actions">
+    <button class="btn btn-primary" id="saveEdit">保存所有更改</button>
+    <button class="btn btn-secondary" id="exitEdit">退出编辑</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

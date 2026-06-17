@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>合江县 - 醉美泸州</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="district-page">
+  <div class="edit-banner">正在编辑模式，点击图片或文字即可修改</div>
+
+  <nav class="navbar navbar-dark">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo editable-text">醉美泸州</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="festival.html">音乐节</a></li>
+        <li><a href="culture.html">文化专区</a></li>
+        <li><a href="booking.html">预约体验</a></li>
+        <li><a href="#" id="editToggle">管理模式</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="district-hero">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop" alt="合江县">
+    <h1 class="editable-text">合江县</h1>
+  </div>
+
+  <div class="container">
+    <div class="district-intro-card">
+      <p class="editable-text">
+        合江县位于长江、赤水河、习水河交汇处，是长江上游南岸重要的港口城市。
+        这里荔枝飘香，古镇悠然，被誉为"中国荔枝之乡"。
+      </p>
+    </div>
+  </div>
+
+  <div class="district-tabs">
+    <button class="district-tab active" data-tab="nature">自然风光</button>
+    <button class="district-tab" data-tab="food">特色美食</button>
+  </div>
+
+  <div class="district-card-grid district-panel" data-panel="nature">
+    <a href="detail.html?type=spot&id=hejiang-fubao&title=福宝国家森林公园" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop" alt="福宝国家森林公园">
+      <div class="overlay">
+        <h3 class="editable-text">福宝国家森林公园</h3>
+        <p class="editable-text">原始森林覆盖，瀑布飞流，天然氧吧</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=hejiang-yaoba&title=尧坝古镇" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop" alt="尧坝古镇">
+      <div class="overlay">
+        <h3 class="editable-text">尧坝古镇</h3>
+        <p class="editable-text">千年古镇，青石街巷，川南民居活化石</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=hejiang-yulan&title=玉兰山" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop" alt="玉兰山">
+      <div class="overlay">
+        <h3 class="editable-text">玉兰山</h3>
+        <p class="editable-text">山势雄伟，林海茫茫，避暑休闲胜地</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="district-card-grid district-panel" data-panel="food" style="display:none;">
+    <a href="detail.html?type=spot&id=hejiang-lizhi2&title=合江荔枝" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&h=400&fit=crop" alt="合江荔枝">
+      <div class="overlay">
+        <h3 class="editable-text">合江荔枝</h3>
+        <p class="editable-text">中国荔枝之乡，果肉晶莹，甜蜜多汁</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=hejiang-xianshi2&title=先市酱油" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&h=400&fit=crop" alt="先市酱油">
+      <div class="overlay">
+        <h3 class="editable-text">先市酱油</h3>
+        <p class="editable-text">百年传承，日晒夜露，酱香浓郁</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=hejiang-kaoyu&title=合江烤鱼" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&h=400&fit=crop" alt="合江烤鱼">
+      <div class="overlay">
+        <h3 class="editable-text">合江烤鱼</h3>
+        <p class="editable-text">麻辣鲜香，外焦里嫩，夜市必点美食</p>
+      </div>
+    </a>
+  </div>
+
+  <footer class="footer footer-dark editable-text">
+    <div class="container">
+      <p>醉美泸州文旅门户网站 &copy; 2024 | 泸州市文化广播电视和旅游局</p>
+    </div>
+  </footer>
+
+
+
+  <div class="edit-actions">
+    <button class="btn btn-primary" id="saveEdit">保存所有更改</button>
+    <button class="btn btn-secondary" id="exitEdit">退出编辑</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

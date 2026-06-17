@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>醉美泸州 - 文旅门户网站</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 编辑模式提示条 -->
+  <div class="edit-banner">正在编辑模式，点击图片或文字即可修改</div>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo editable-text">醉美泸州</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="festival.html">音乐节</a></li>
+        <li><a href="culture.html">文化专区</a></li>
+        <li><a href="booking.html">预约体验</a></li>
+        <li><a href="#" id="editToggle">管理模式</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 轮播图（全屏） -->
+  <div class="carousel">
+    <div class="carousel-track">
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=800&fit=crop" alt="泸州风光">
+        <div class="carousel-caption">
+          <h2 class="editable-text">醉美泸州，一城山水一城酒</h2>
+          <p class="editable-text">酒城泸州，千年古韵，邀您共赴一场山水与美酒的诗意之旅</p>
+          <a href="culture.html" class="btn btn-outline-light editable-text">更多详情</a>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&h=800&fit=crop" alt="自然风光">
+        <div class="carousel-caption">
+          <h2 class="editable-text">山水之城</h2>
+          <p class="editable-text">长江与沱江交汇，山水相融</p>
+          <a href="booking.html" class="btn btn-outline-light editable-text">更多详情</a>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&h=800&fit=crop" alt="绿色生态">
+        <div class="carousel-caption">
+          <h2 class="editable-text">绿色生态</h2>
+          <p class="editable-text">天赋自然，生态宜居</p>
+          <a href="booking.html" class="btn btn-outline-light editable-text">更多详情</a>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&h=800&fit=crop" alt="人文古韵">
+        <div class="carousel-caption">
+          <h2 class="editable-text">千年古韵</h2>
+          <p class="editable-text">2000多年建置史，文化绵长</p>
+          <a href="culture.html" class="btn btn-outline-light editable-text">更多详情</a>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=1200&h=800&fit=crop" alt="美酒飘香">
+        <div class="carousel-caption">
+          <h2 class="editable-text">美酒飘香</h2>
+          <p class="editable-text">1573国宝窖池，浓香鼻祖</p>
+          <a href="culture.html" class="btn btn-outline-light editable-text">更多详情</a>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-nav prev">&#10094;</button>
+    <button class="carousel-nav next">&#10095;</button>
+    <div class="carousel-dots"></div>
+    <div class="scroll-down" onclick="document.getElementById('geoSection').scrollIntoView({behavior:'smooth'})">&#x2193;</div>
+  </div>
+
+  <!-- 地理位置介绍 -->
+  <section class="container" id="geoSection" style="padding-top:40px;">
+    <h2 class="section-title editable-text">地理位置</h2>
+    <div class="dialog-box">
+      <p class="editable-text">
+        泸州位于四川省东南部，长江与沱江交汇处，是四川第一大港口城市。
+        东邻重庆市，南界贵州省，西连宜宾市，北接自贡市和内江市。
+        这里气候温和，四季分明，素有"酒城""江城"之美誉。
+      </p>
+    </div>
+  </section>
+
+  <!-- 音乐节专区 -->
+  <section class="container">
+    <h2 class="section-title editable-text">精彩活动</h2>
+    <div class="festival-promo">
+      <div class="festival-promo-card" data-href="festival.html">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop" alt="泸州银河左岸音乐节">
+        <div class="info">
+          <h3 class="editable-text">泸州银河左岸音乐节</h3>
+          <p class="editable-text"> annual music feast by the riverside, bringing together top artists and music lovers from all over the country.</p>
+          <span class="btn btn-primary editable-text">音乐节专区</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交互式地图 -->
+  <section class="map-section">
+    <div class="container">
+      <h2 class="section-title editable-text">泸州市行政区划</h2>
+      <div class="dialog-box" style="padding:24px;">
+        <p class="section-desc editable-text" style="margin-bottom:20px;">点击地图上的区域，探索三区四县的独特魅力</p>
+        <div class="map-container" id="mapContainer">
+          <img class="map-base" src="images/泸州地图.jpg" alt="泸州市地图">
+
+          <!-- 拆分PNG图层（与底图同画布尺寸，叠加后完美对齐） -->
+          <div class="map-layer" data-area="luxian" data-href="luxian.html" id="layer-luxian">
+            <img src="images/泸县.png" alt="泸县">
+            <span class="map-label">泸县</span>
+          </div>
+          <div class="map-layer" data-area="longmatai" data-href="longmatai.html" id="layer-longmatai">
+            <img src="images/龙马潭区.png" alt="龙马潭区">
+            <span class="map-label">龙马潭区</span>
+          </div>
+          <div class="map-layer" data-area="jiangyang" data-href="jiangyang.html" id="layer-jiangyang">
+            <img src="images/江阳区.png" alt="江阳区">
+            <span class="map-label">江阳区</span>
+          </div>
+          <div class="map-layer" data-area="naxi" data-href="naxi.html" id="layer-naxi">
+            <img src="images/纳溪.png" alt="纳溪区">
+            <span class="map-label">纳溪区</span>
+          </div>
+          <div class="map-layer" data-area="hejiang" data-href="hejiang.html" id="layer-hejiang">
+            <img src="images/合江.png" alt="合江县">
+            <span class="map-label">合江县</span>
+          </div>
+          <div class="map-layer" data-area="xuyong" data-href="xuyong.html" id="layer-xuyong">
+            <img src="images/叙永县.png" alt="叙永县">
+            <span class="map-label">叙永县</span>
+          </div>
+          <div class="map-layer" data-area="gulin" data-href="gulin.html" id="layer-gulin">
+            <img src="images/古蔺.png" alt="古蔺县">
+            <span class="map-label">古蔺县</span>
+          </div>
+
+          <!-- 鼠标悬停提示层（由JS控制高亮） -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer editable-text">
+    <div class="container">
+      <p>醉美泸州文旅门户网站 &copy; 2024 | 泸州市文化广播电视和旅游局</p>
+    </div>
+  </footer>
+
+  <!-- 编辑模式悬浮按钮 -->
+  <div class="edit-actions">
+    <button class="btn btn-primary" id="saveEdit">保存所有更改</button>
+    <button class="btn btn-secondary" id="exitEdit">退出编辑</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

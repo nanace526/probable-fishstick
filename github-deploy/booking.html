@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>预约体验 - 醉美泸州</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="edit-banner">正在编辑模式，点击图片或文字即可修改</div>
+
+  <nav class="navbar navbar-dark">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo editable-text">醉美泸州</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="festival.html">音乐节</a></li>
+        <li><a href="culture.html">文化专区</a></li>
+        <li><a href="booking.html">预约体验</a></li>
+        <li><a href="#" id="editToggle">管理模式</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 class="section-title editable-text" style="font-size:36px;margin-top:40px;">预约体验</h1>
+    <p class="section-desc editable-text">沉浸式感受泸州文化，亲手触摸千年技艺的温度</p>
+
+    <div class="booking-grid">
+      <div class="booking-card">
+        <img src="https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=400&h=300&fit=crop" alt="泸州老窖酿酒体验">
+        <div class="info">
+          <h3 class="editable-text">泸州老窖酿酒体验</h3>
+          <p class="editable-text">走进1573国宝窖池群，跟随非遗传承人学习传统酿酒技艺，亲手体验拌料、上甑、摘酒等工序，感受浓香白酒的诞生过程。</p>
+          <button class="btn btn-primary" data-booking="泸州老窖酿酒体验">立即预约</button>
+        </div>
+      </div>
+
+      <div class="booking-card">
+        <img src="https://images.unsplash.com/photo-1516962215378-7fa2e137ae91?w=400&h=300&fit=crop" alt="分水油纸伞制作">
+        <div class="info">
+          <h3 class="editable-text">分水油纸伞制作</h3>
+          <p class="editable-text">在非遗传承人的指导下，体验削伞骨、糊伞面、绘伞画等传统工序，制作一把属于自己的分水油纸伞，把泸州记忆带回家。</p>
+          <button class="btn btn-primary" data-booking="分水油纸伞制作">立即预约</button>
+        </div>
+      </div>
+
+      <div class="booking-card">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&h=300&fit=crop" alt="古蔺花灯观赏">
+        <div class="info">
+          <h3 class="editable-text">古蔺花灯观赏</h3>
+          <p class="editable-text">欣赏原汁原味的古蔺花灯表演，感受"耍逗耍笑、耍拽耍闹"的川南民俗魅力，还可跟随艺人学习基础舞步和唱腔。</p>
+          <button class="btn btn-primary" data-booking="古蔺花灯观赏">立即预约</button>
+        </div>
+      </div>
+
+      <div class="booking-card">
+        <img src="https://images.unsplash.com/photo-1517705008128-361805f079e?w=400&h=300&fit=crop" alt="先市酱油参观">
+        <div class="info">
+          <h3 class="editable-text">先市酱油参观</h3>
+          <p class="editable-text">参观赤水河畔壮观的6000口酱缸方阵，了解"日晒夜露三年"的传统酿造工艺，品尝不同年份的酱油，体验舌尖上的时光沉淀。</p>
+          <button class="btn btn-primary" data-booking="先市酱油参观">立即预约</button>
+        </div>
+      </div>
+
+      <div class="booking-card">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop" alt="黄荆老林徒步体验">
+        <div class="info">
+          <h3 class="editable-text">黄荆老林徒步体验</h3>
+          <p class="editable-text">穿越北纬28度最后的原始森林，徒步探秘八节洞瀑布群，在天然氧吧中感受大自然的纯净与壮美，体验人与自然的和谐共生。</p>
+          <button class="btn btn-primary" data-booking="黄荆老林徒步体验">立即预约</button>
+        </div>
+      </div>
+
+      <div class="booking-card">
+        <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=400&h=300&fit=crop" alt="太平古镇红色之旅">
+        <div class="info">
+          <h3 class="editable-text">太平古镇红色之旅</h3>
+          <p class="editable-text">探访四渡赤水革命遗址，走进红军长征纪念馆，聆听革命先辈的英雄事迹，在青石板街道上感受红色历史的厚重与震撼。</p>
+          <button class="btn btn-primary" data-booking="太平古镇红色之旅">立即预约</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 预约模态框 -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+      <button class="close">&times;</button>
+      <h3>预约体验</h3>
+      <form class="modal-form" id="bookingForm">
+        <input type="text" id="bookingProject" readonly style="background:#f5f5f5;">
+        <input type="text" id="bookingName" placeholder="您的姓名" required>
+        <input type="tel" id="bookingPhone" placeholder="手机号码" required>
+        <input type="date" id="bookingDate" required>
+        <select id="bookingPeople">
+          <option value="1">1人</option>
+          <option value="2">2人</option>
+          <option value="3">3人</option>
+          <option value="4">4人</option>
+          <option value="5">5人及以上</option>
+        </select>
+        <button type="submit" class="btn btn-primary" style="margin-top:8px;">提交预约</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer footer-dark editable-text">
+    <div class="container">
+      <p>醉美泸州文旅门户网站 &copy; 2024 | 泸州市文化广播电视和旅游局</p>
+    </div>
+  </footer>
+
+  <div class="edit-actions">
+    <button class="btn btn-primary" id="saveEdit">保存所有更改</button>
+    <button class="btn btn-secondary" id="exitEdit">退出编辑</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

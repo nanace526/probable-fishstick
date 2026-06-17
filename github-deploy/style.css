@@ -1,0 +1,1269 @@
+/* ===== 全局变量与重置 ===== */
+:root {
+  --bg-warm: #f5f0e8;
+  --bg-light: #faf6ef;
+  --accent: #8B3A3A;
+  --accent-hover: #6d2c2c;
+  --text-dark: #1a1a1a;
+  --text-body: #333;
+  --text-light: #666;
+  --text-muted: #999;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.06);
+  --shadow-hover: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  background: var(--bg-warm);
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== 导航栏 ===== */
+.navbar {
+  background: rgba(26,26,26,0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 15px;
+  color: rgba(255,255,255,0.75);
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+}
+
+/* ===== 编辑模式提示条 ===== */
+.edit-banner {
+  display: none;
+  background: #fff3cd;
+  color: #856404;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  position: sticky;
+  top: 64px;
+  z-index: 999;
+}
+
+.edit-mode .edit-banner { display: block; }
+
+.edit-actions {
+  display: none;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  gap: 12px;
+  z-index: 2000;
+}
+
+.edit-mode .edit-actions { display: flex; }
+
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+.btn-secondary {
+  background: white;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+
+.btn-secondary:hover { background: #fdf5f5; }
+
+.btn-outline-light {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(4px);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* ===== 轮播图（全屏） ===== */
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.6s ease;
+  height: 100%;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 图二风格居中文字 */
+.carousel-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.carousel-caption h2 {
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.carousel-caption p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 28px;
+  letter-spacing: 2px;
+}
+
+.carousel-caption .btn-outline-light {
+  padding: 10px 32px;
+  font-size: 14px;
+  border-radius: 20px;
+}
+
+/* 左右翻页按钮 */
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  z-index: 20;
+  backdrop-filter: blur(4px);
+}
+
+.carousel-nav:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-nav.prev { left: 24px; }
+.carousel-nav.next { right: 24px; }
+
+/* 向下滚动箭头 */
+.scroll-down {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.7);
+  font-size: 24px;
+  animation: bounce 2s infinite;
+  cursor: pointer;
+  z-index: 20;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+  40% { transform: translateX(-50%) translateY(-10px); }
+  60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dot.active { background: white; transform: scale(1.3); }
+
+/* ===== 区块标题 ===== */
+.section-title {
+  font-size: 28px;
+  color: var(--text-dark);
+  text-align: center;
+  margin: 60px 0 24px;
+  position: relative;
+  font-weight: 600;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+.section-desc {
+  text-align: center;
+  color: var(--text-light);
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-size: 15px;
+}
+
+/* ===== 独立对话框/卡片 ===== */
+.dialog-box {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 32px 40px;
+  max-width: 900px;
+  margin: 0 auto 40px;
+}
+
+.dialog-box p {
+  color: var(--text-body);
+  font-size: 15px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* ===== 音乐节专区卡片（首页） ===== */
+.festival-promo {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 60px;
+}
+
+.festival-promo-card {
+  position: relative;
+  height: 280px;
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.festival-promo-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+.festival-promo-card img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.festival-promo-card .info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+}
+
+.festival-promo-card .info h3 {
+  font-size: 20px;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.festival-promo-card .info p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 16px;
+}
+
+.festival-promo-card .info .btn-primary {
+  align-self: flex-start;
+  padding: 8px 24px;
+  font-size: 14px;
+}
+
+/* ===== 地图区域 ===== */
+.map-section {
+  padding: 20px 0 80px;
+}
+
+.map-container {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: #f0f0f0;
+  cursor: pointer;
+}
+
+.map-container img.map-base {
+  width: 100%;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+/* 拆分PNG图层 */
+.map-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s;
+  z-index: 5;
+}
+
+.map-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.map-layer.active,
+.map-layer:hover {
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 18px rgba(139,58,58,0.4));
+  z-index: 15;
+}
+
+
+
+.map-hotspot {
+  position: absolute;
+  background: transparent;
+  cursor: pointer;
+  z-index: 25;
+}
+
+/* 地图标签提示 */
+.map-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(139,58,58,0.9);
+  color: white;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.map-layer:hover .map-label { opacity: 1; }
+
+/* 鼠标悬停标签 */
+.map-tooltip {
+  position: absolute;
+  background: rgba(139, 58, 58, 0.95);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.map-tooltip::after {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 8px;
+  border-style: solid;
+  border-color: transparent rgba(139, 58, 58, 0.95) transparent transparent;
+}
+
+/* ===== 卡片通用 ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  position: relative;
+}
+
+.card-body { padding: 20px; }
+
+.card-body h3 {
+  font-size: 18px;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.card-body p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* ===== 区县详情页 ===== */
+.district-page {
+  background: var(--bg-warm);
+  min-height: 100vh;
+}
+
+/* 顶部大图hero */
+.district-hero {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+}
+
+.district-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.district-hero h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  font-weight: 500;
+  letter-spacing: 6px;
+}
+
+.district-intro-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 32px 48px;
+  max-width: 900px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.district-intro-card p {
+  color: var(--text-body);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.district-tabs {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.district-tab {
+  padding: 10px 28px;
+  border-radius: 24px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+  background: #e5e5e5;
+  color: var(--text-body);
+}
+
+.district-tab.active {
+  background: var(--accent);
+  color: white;
+}
+
+.district-tab:hover:not(.active) {
+  background: #d5d5d5;
+}
+
+/* 图五风格卡片网格 */
+.district-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto 60px;
+}
+
+.district-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 240px;
+  cursor: pointer;
+  transition: transform 0.3s;
+  display: block;
+}
+
+.district-card:hover {
+  transform: translateY(-4px);
+}
+
+.district-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.district-card .overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+}
+
+.district-card .overlay h3 {
+  color: white;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.district-card .overlay p {
+  color: rgba(255,255,255,0.9);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ===== 二级详情页 ===== */
+.detail-hero {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+}
+
+.detail-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-hero h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  font-weight: 500;
+  letter-spacing: 6px;
+}
+
+.detail-content {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  margin: -40px auto 60px;
+  max-width: 900px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.gallery {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  overflow-x: auto;
+}
+
+.gallery img {
+  height: 160px;
+  width: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.gallery img:hover { transform: scale(1.03); }
+
+.detail-text { font-size: 16px; color: var(--text-body); line-height: 1.8; margin-bottom: 30px; }
+
+.detail-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ===== 音乐节 ===== */
+.festival-hero {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+}
+
+.festival-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.festival-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent 60%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+.festival-hero-overlay h1 {
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.festival-hero-overlay p {
+  font-size: 18px;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+}
+
+.countdown-section {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.countdown-board {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 40px 20px;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+
+.countdown-num {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-size: 16px;
+  color: var(--text-light);
+  margin-top: 8px;
+}
+
+/* 往期照片网格（替代滚轮） */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 50px;
+}
+
+.photo-grid-item {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 280px;
+  position: relative;
+}
+
+.photo-grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.photo-grid-item:hover img {
+  transform: scale(1.05);
+}
+
+/* 留言板 */
+.guestbook {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 50px;
+}
+
+.guestbook-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.guestbook-form input,
+.guestbook-form textarea {
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.guestbook-form input:focus,
+.guestbook-form textarea:focus { border-color: var(--accent); }
+
+.guestbook-form textarea {
+  grid-column: 1 / -1;
+  min-height: 80px;
+  resize: vertical;
+}
+
+.guestbook-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guestbook-item {
+  background: var(--bg-light);
+  padding: 14px 18px;
+  border-radius: 10px;
+}
+
+.guestbook-item .name { font-weight: 600; color: var(--accent); margin-right: 8px; }
+
+.guestbook-item .time { font-size: 12px; color: var(--text-muted); margin-left: auto; }
+
+.guestbook-item .content { margin-top: 6px; color: var(--text-body); }
+
+/* ===== 文化专区（图五风格） ===== */
+.culture-hero {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+
+.culture-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.culture-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent 60%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+.culture-hero-overlay h2 {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.culture-hero-overlay p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+}
+
+.culture-section {
+  max-width: 1000px;
+  margin: 0 auto 60px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.culture-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: center;
+  background: #faf6f1;
+  border: 1px solid #e8e0d4;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.culture-item.reverse { direction: rtl; }
+.culture-item.reverse > * { direction: ltr; }
+
+.culture-item img {
+  width: 90%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  margin: 0 auto;
+  display: block;
+  box-shadow: var(--shadow);
+}
+
+.culture-text {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.culture-text h3 {
+  font-size: 22px;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.culture-text .sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.culture-text p {
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.culture-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.culture-tag {
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-size: 13px;
+  background: #ece6db;
+  color: var(--text-light);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.culture-tag:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* ===== 预约体验 ===== */
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 60px;
+}
+
+.booking-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  height: 360px;
+}
+
+.booking-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+
+.booking-card img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+
+.booking-card .info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  color: white;
+}
+
+.booking-card .info h3 { font-size: 18px; color: white; margin-bottom: 8px; }
+
+.booking-card .info p { font-size: 14px; color: rgba(255,255,255,0.9); margin-bottom: 16px; }
+
+/* 模态框 */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 3000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  width: 90%;
+  max-width: 480px;
+  position: relative;
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal h3 {
+  font-size: 20px;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.modal .close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.modal-form { display: flex; flex-direction: column; gap: 14px; }
+
+.modal-form input,
+.modal-form select {
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+
+.modal-form input:focus,
+.modal-form select:focus { border-color: var(--accent); }
+
+/* ===== 编辑模式图片替换按钮 ===== */
+.img-edit-btn {
+  display: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  background: white;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.edit-mode .img-edit-btn { display: flex; }
+
+.edit-mode .img-wrap { position: relative; display: inline-block; }
+.edit-mode .booking-card .img-wrap {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.edit-mode [contenteditable="true"] {
+  outline: 2px dashed var(--accent);
+  background: rgba(139,58,58,0.05);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+/* ===== 页脚 ===== */
+.footer {
+  background: #1a1a1a;
+  text-align: center;
+  padding: 30px 0;
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+  margin-top: 60px;
+}
+
+.footer-dark {
+  background: #1a1a1a;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0;
+}
+
+/* ===== Lightbox ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  cursor: zoom-out;
+}
+.lightbox.active {
+  display: flex;
+}
+.lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.lightbox .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+/* ===== 详情页底部导航 ===== */
+.detail-bottom-nav {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 50px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(139,58,58,0.1);
+}
+
+/* ===== 路线规划 ===== */
+.route-planner {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  margin-top: 50px;
+}
+.route-planner h3 {
+  font-size: 22px;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+  text-align: center;
+}
+.route-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.route-form .route-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.route-form .route-field.full-width {
+  grid-column: 1 / -1;
+}
+.route-form label {
+  font-size: 14px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+.route-form input,
+.route-form select {
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.route-form input:focus,
+.route-form select:focus { border-color: var(--accent); }
+.route-result {
+  background: var(--bg-light);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: none;
+}
+.route-result.active { display: block; }
+.route-result h4 {
+  font-size: 18px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.route-result p {
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+.route-result .route-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.route-result .route-meta span {
+  background: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: var(--text-dark);
+  border: 1px solid rgba(139,58,58,0.15);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: 14px; padding: 4px 8px; }
+  .carousel-caption h2 { font-size: 28px; }
+  .carousel-nav { width: 36px; height: 36px; font-size: 16px; }
+  .culture-item { grid-template-columns: 1fr; }
+  .culture-item img { min-height: 200px; }
+  .guestbook-form { grid-template-columns: 1fr; }
+  .detail-content { padding: 24px; margin: -20px 16px 40px; }
+  .district-intro-card { padding: 20px 24px; }
+  .district-card-grid { grid-template-columns: 1fr; }
+  .district-hero h1 { font-size: 32px; }
+  .detail-hero h1 { font-size: 32px; }
+  .festival-promo-card { flex-direction: column; }
+  .festival-promo-card img { width: 100%; height: 160px; }
+  .route-form { grid-template-columns: 1fr; }
+}

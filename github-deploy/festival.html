@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>银河音乐节 - 醉美泸州</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="edit-banner">正在编辑模式，点击图片或文字即可修改</div>
+
+  <nav class="navbar navbar-dark">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo editable-text">醉美泸州</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="festival.html">音乐节</a></li>
+        <li><a href="culture.html">文化专区</a></li>
+        <li><a href="booking.html">预约体验</a></li>
+        <li><a href="#" id="editToggle">管理模式</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 音乐节大屏 Hero -->
+  <div class="festival-hero">
+    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1600&h=900&fit=crop" alt="银河音乐节">
+    <div class="festival-hero-overlay">
+      <h1 class="editable-text">银河音乐节</h1>
+      <p class="editable-text">泸州最盛大的音乐盛宴，每年吸引数万乐迷共赴星河之约</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 倒计时牌 -->
+    <section class="countdown-section">
+      <h2 class="category-title editable-text">距离下一次音乐节还有：</h2>
+      <div class="countdown-board" id="countdownBoard">
+        <div class="countdown-item">
+          <span class="countdown-num" id="cdDays">00</span>
+          <span class="countdown-label">天</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cdHours">00</span>
+          <span class="countdown-label">时</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cdMinutes">00</span>
+          <span class="countdown-label">分</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cdSeconds">00</span>
+          <span class="countdown-label">秒</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 往届照片网格 -->
+    <section>
+      <h2 class="category-title editable-text">往届精彩瞬间</h2>
+      <div class="photo-grid">
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1459749411177-0473ef716175?w=600&h=400&fit=crop" alt="往届照片1"></div>
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=600&h=400&fit=crop" alt="往届照片2"></div>
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&h=400&fit=crop" alt="往届照片3"></div>
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=600&h=400&fit=crop" alt="往届照片4"></div>
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&h=400&fit=crop" alt="往届照片5"></div>
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop" alt="往届照片6"></div>
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600&h=400&fit=crop" alt="往届照片7"></div>
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&h=400&fit=crop" alt="往届照片8"></div>
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&h=400&fit=crop" alt="往届照片9"></div>
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600&h=400&fit=crop" alt="往届照片10"></div>
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1513407030348-c983a97b98d8?w=600&h=400&fit=crop" alt="往届照片11"></div>
+        <div class="photo-grid-item"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&h=400&fit=crop" alt="往届照片12"></div>
+      </div>
+    </section>
+
+    <!-- 购票按钮 -->
+    <div style="text-align:center;margin-bottom:50px;">
+      <a href="https://www.damai.cn" target="_blank" class="btn btn-primary" style="font-size:18px;padding:14px 40px;">前往大麦购票</a>
+    </div>
+
+    <!-- 留言板 -->
+    <section class="guestbook">
+      <h2 class="category-title editable-text">留言板</h2>
+      <p style="color:var(--text-light);margin-bottom:20px;">写下你想邀请的歌手/乐队，让我们听到你的声音！</p>
+      <form class="guestbook-form" id="guestbookForm">
+        <input type="text" id="singerInput" placeholder="想邀请的歌手/乐队" required>
+        <input type="text" id="nicknameInput" placeholder="你的昵称">
+        <button type="submit" class="btn btn-primary" style="grid-column:1/-1;justify-self:start;">提交留言</button>
+      </form>
+      <div class="guestbook-list" id="guestbookList"></div>
+    </section>
+  </main>
+
+  <footer class="footer footer-dark editable-text">
+    <div class="container">
+      <p>醉美泸州文旅门户网站 &copy; 2024 | 泸州市文化广播电视和旅游局</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <img src="" alt="" id="lightboxImg">
+  </div>
+
+  <div class="edit-actions">
+    <button class="btn btn-primary" id="saveEdit">保存所有更改</button>
+    <button class="btn btn-secondary" id="exitEdit">退出编辑</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      // 强制覆盖缓存的旧标题（延迟执行，确保在 IndexedDB 恢复之后）
+      setTimeout(function() {
+        document.querySelector('.countdown-section .category-title').textContent = '距离下一次音乐节还有：';
+      }, 500);
+
+      // 倒计时 - 自动循环到下一次音乐节
+      function getNextFestivalDate() {
+        const now = new Date();
+        let nextDate = new Date('2025-08-16T18:00:00');
+        
+        // 如果目标日期已过，设置为明年的同一时间
+        while (nextDate <= now) {
+          nextDate.setFullYear(nextDate.getFullYear() + 1);
+        }
+        
+        return nextDate;
+      }
+      
+      function updateCountdown() {
+        const now = new Date();
+        const targetDate = getNextFestivalDate();
+        const diff = targetDate - now;
+        
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      function openLightbox(src) {
+        lightboxImg.src = src;
+        lightbox.classList.add('active');
+      }
+      document.querySelectorAll('.photo-grid img').forEach(img => {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', () => openLightbox(img.src));
+      });
+      lightbox.addEventListener('click', () => lightbox.classList.remove('active'));
+      lightbox.querySelector('.close').addEventListener('click', (e) => {
+        e.stopPropagation();
+        lightbox.classList.remove('active');
+      });
+    })();
+  </script>
+</body>
+</html>

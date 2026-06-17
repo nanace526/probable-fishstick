@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江阳区 - 醉美泸州</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="district-page">
+  <div class="edit-banner">正在编辑模式，点击图片或文字即可修改</div>
+
+  <nav class="navbar navbar-dark">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo editable-text">醉美泸州</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="festival.html">音乐节</a></li>
+        <li><a href="culture.html">文化专区</a></li>
+        <li><a href="booking.html">预约体验</a></li>
+        <li><a href="#" id="editToggle">管理模式</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="district-hero">
+    <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&h=600&fit=crop" alt="江阳区">
+    <h1 class="editable-text">江阳区</h1>
+  </div>
+
+  <div class="container">
+    <div class="district-intro-card">
+      <p class="editable-text">
+        江阳区是泸州市中心城区，地处长江、沱江交汇处，是泸州政治、经济、文化中心。
+        这里拥有泸州老窖旅游区、方山风景区等知名景点，历史悠久，人文荟萃，
+        是感受泸州酒城魅力的最佳起点。
+      </p>
+    </div>
+  </div>
+
+  <div class="district-tabs">
+    <button class="district-tab active" data-tab="nature">自然风光</button>
+    <button class="district-tab" data-tab="culture">人文历史</button>
+    <button class="district-tab" data-tab="food">特色美食</button>
+  </div>
+
+  <div class="district-card-grid district-panel" data-panel="nature">
+    <a href="detail.html?type=spot&id=fangshan&title=方山风景区" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop" alt="方山风景区">
+      <div class="overlay">
+        <h3 class="editable-text">方山风景区</h3>
+        <p class="editable-text">蜀中名山，佛教圣地，云海奇观令人流连忘返</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=jiangyang-zhangba&title=张坝桂圆林" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop" alt="张坝桂圆林">
+      <div class="overlay">
+        <h3 class="editable-text">张坝桂圆林</h3>
+        <p class="editable-text">十里桂圆长廊，天然氧吧，四季风景如画</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=jiangyang-zhiwu&title=泸州植物园" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop" alt="泸州植物园">
+      <div class="overlay">
+        <h3 class="editable-text">泸州植物园</h3>
+        <p class="editable-text">城市绿肺，珍稀植物荟萃，科普休闲好去处</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="district-card-grid district-panel" data-panel="culture" style="display:none;">
+    <a href="detail.html?type=spot&id=brewing&title=泸州老窖旅游区" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop" alt="泸州老窖旅游区">
+      <div class="overlay">
+        <h3 class="editable-text">泸州老窖旅游区</h3>
+        <p class="editable-text">1573国宝窖池，浓香鼻祖，千年酿酒文化活化石</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=jiangyang-baoen&title=报恩塔" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&h=400&fit=crop" alt="报恩塔">
+      <div class="overlay">
+        <h3 class="editable-text">报恩塔</h3>
+        <p class="editable-text">宋代古塔，泸州地标，见证千年沧桑变迁</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=jiangyang-zhonggulou&title=钟鼓楼" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=400&fit=crop" alt="钟鼓楼">
+      <div class="overlay">
+        <h3 class="editable-text">钟鼓楼</h3>
+        <p class="editable-text">明代建筑，城市记忆，老泸州的时代印记</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="district-card-grid district-panel" data-panel="food" style="display:none;">
+    <a href="detail.html?type=spot&id=jiangyang-baigao&title=泸州白糕" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&h=400&fit=crop" alt="泸州白糕">
+      <div class="overlay">
+        <h3 class="editable-text">泸州白糕</h3>
+        <p class="editable-text">洁白如玉，软糯香甜，百年传承的味道</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=jiangyang-zhuerba&title=猪儿粑" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&h=400&fit=crop" alt="猪儿粑">
+      <div class="overlay">
+        <h3 class="editable-text">猪儿粑</h3>
+        <p class="editable-text">叶儿包裹，咸香可口，泸州人逢年过节必备</p>
+      </div>
+    </a>
+    <a href="detail.html?type=spot&id=jiangyang-huangba&title=泸州黄粑" class="district-card" style="text-decoration:none;color:inherit;">
+      <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&h=400&fit=crop" alt="泸州黄粑">
+      <div class="overlay">
+        <h3 class="editable-text">泸州黄粑</h3>
+        <p class="editable-text">竹叶清香，软糯弹牙，地道泸州风味</p>
+      </div>
+    </a>
+  </div>
+
+  <footer class="footer footer-dark editable-text">
+    <div class="container">
+      <p>醉美泸州文旅门户网站 &copy; 2024 | 泸州市文化广播电视和旅游局</p>
+    </div>
+  </footer>
+
+
+
+  <div class="edit-actions">
+    <button class="btn btn-primary" id="saveEdit">保存所有更改</button>
+    <button class="btn btn-secondary" id="exitEdit">退出编辑</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
